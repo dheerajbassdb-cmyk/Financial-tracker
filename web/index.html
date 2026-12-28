@@ -1,0 +1,788 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="emerald"><head><meta charset="utf-8">
+<meta name="theme-color" id="metaTheme" content="#0a1a12">
+<script>try{var _t=localStorage.getItem("financial-tracker-theme");if(["emerald","ocean","purple","sunset","rose","gold","dark","light","rainbow"].indexOf(_t)>=0)document.documentElement.setAttribute("data-theme",_t);}catch(e){}</script>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Financial Tracker — for everyone</title>
+<style>
+[hidden]{display:none !important}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+/* ===== Themes (v2.1) ===== */
+@property --bg{syntax:"<color>";inherits:true;initial-value:#000}
+@property --panel{syntax:"<color>";inherits:true;initial-value:#000}
+@property --inset{syntax:"<color>";inherits:true;initial-value:#000}
+@property --line{syntax:"<color>";inherits:true;initial-value:#000}
+@property --text{syntax:"<color>";inherits:true;initial-value:#000}
+@property --muted{syntax:"<color>";inherits:true;initial-value:#000}
+@property --faint{syntax:"<color>";inherits:true;initial-value:#000}
+@property --accent{syntax:"<color>";inherits:true;initial-value:#000}
+@property --accent2{syntax:"<color>";inherits:true;initial-value:#000}
+@property --on-accent{syntax:"<color>";inherits:true;initial-value:#000}
+@property --chip{syntax:"<color>";inherits:true;initial-value:#000}
+@property --on-chip{syntax:"<color>";inherits:true;initial-value:#000}
+@property --pos{syntax:"<color>";inherits:true;initial-value:#000}
+@property --neg{syntax:"<color>";inherits:true;initial-value:#000}
+@property --danger{syntax:"<color>";inherits:true;initial-value:#000}
+@property --warn{syntax:"<color>";inherits:true;initial-value:#000}
+@property --h1{syntax:"<color>";inherits:true;initial-value:#000}
+@property --h2{syntax:"<color>";inherits:true;initial-value:#000}
+@property --h3{syntax:"<color>";inherits:true;initial-value:#000}
+@property --header-text{syntax:"<color>";inherits:true;initial-value:#000}
+@property --menu-bg{syntax:"<color>";inherits:true;initial-value:#000}
+@property --side1{syntax:"<color>";inherits:true;initial-value:#000}
+@property --side2{syntax:"<color>";inherits:true;initial-value:#000}
+@property --welcome-bg{syntax:"<color>";inherits:true;initial-value:#000}
+@property --welcome-line{syntax:"<color>";inherits:true;initial-value:#000}
+@property --welcome-muted{syntax:"<color>";inherits:true;initial-value:#000}
+@property --honest-bg{syntax:"<color>";inherits:true;initial-value:#000}
+@property --honest-line{syntax:"<color>";inherits:true;initial-value:#000}
+@property --honest-text{syntax:"<color>";inherits:true;initial-value:#000}
+@property --det-line{syntax:"<color>";inherits:true;initial-value:#000}
+html{transition:--bg .65s ease,--panel .65s ease,--inset .65s ease,--line .65s ease,--text .65s ease,--muted .65s ease,--faint .65s ease,--accent .65s ease,--accent2 .65s ease,--on-accent .65s ease,--chip .65s ease,--on-chip .65s ease,--pos .65s ease,--neg .65s ease,--danger .65s ease,--warn .65s ease,--h1 .65s ease,--h2 .65s ease,--h3 .65s ease,--header-text .65s ease,--side1 .65s ease,--side2 .65s ease,--welcome-bg .65s ease,--welcome-line .65s ease,--welcome-muted .65s ease,--honest-bg .65s ease,--honest-line .65s ease,--honest-text .65s ease,--det-line .65s ease}
+:root{--ease:cubic-bezier(.22,.9,.28,1);--wm-opacity:.15;--wm-filter:none}
+html[data-theme="emerald"]{--bg:#0a1a12;--panel:#14261b;--inset:#08130d;--line:#2c4a38;--text:#e6f4ec;--muted:#a7c4b2;--faint:#87a894;--accent:#15803d;--accent2:#b45309;--on-accent:#ffffff;--chip:#234433;--on-chip:#e6f4ec;--pos:#4ade80;--neg:#f87171;--danger:#991b1b;--warn:#92400e;--h1:#14532d;--h2:#166534;--h3:#92400e;--header-text:#ffffff;--menu-bg:rgba(255,255,255,.16);--side1:#0e2a1a;--side2:#14261b;--welcome-bg:#173d28;--welcome-line:#2f7d4f;--welcome-muted:#c9e6d4;--honest-bg:#33270e;--honest-line:#92600f;--honest-text:#fde68a;--det-line:#92600f;--wm-opacity:.15;--wm-filter:none}
+html[data-theme="ocean"]{--bg:#081826;--panel:#10283d;--inset:#05121f;--line:#24506e;--text:#e3f2fd;--muted:#a8c8de;--faint:#84a9c2;--accent:#0369a1;--accent2:#0e7490;--on-accent:#ffffff;--chip:#1a3d57;--on-chip:#e3f2fd;--pos:#38bdf8;--neg:#fb7185;--danger:#991b1b;--warn:#92400e;--h1:#0c3a5c;--h2:#0369a1;--h3:#155e75;--header-text:#ffffff;--menu-bg:rgba(255,255,255,.16);--side1:#0a2438;--side2:#10283d;--welcome-bg:#0d3350;--welcome-line:#1d6fa5;--welcome-muted:#c3e2f5;--honest-bg:#2e2a10;--honest-line:#8a7a1e;--honest-text:#fde68a;--det-line:#1d6fa5;--wm-opacity:.15;--wm-filter:hue-rotate(75deg) saturate(1.3)}
+html[data-theme="purple"]{--bg:#1a0f2e;--panel:#281845;--inset:#120a21;--line:#4b3480;--text:#f1eaff;--muted:#c4b3e8;--faint:#a58fd0;--accent:#7c3aed;--accent2:#a21caf;--on-accent:#ffffff;--chip:#3a2566;--on-chip:#f1eaff;--pos:#c084fc;--neg:#fb7185;--danger:#991b1b;--warn:#92400e;--h1:#3b1470;--h2:#6d28d9;--h3:#86198f;--header-text:#ffffff;--menu-bg:rgba(255,255,255,.16);--side1:#221040;--side2:#281845;--welcome-bg:#33195e;--welcome-line:#6d4fc2;--welcome-muted:#ddcffb;--honest-bg:#33270e;--honest-line:#92600f;--honest-text:#fde68a;--det-line:#6d4fc2;--wm-opacity:.15;--wm-filter:hue-rotate(135deg) saturate(1.3)}
+html[data-theme="sunset"]{--bg:#211009;--panel:#33190d;--inset:#170b05;--line:#6b3a1e;--text:#fff1e6;--muted:#e8c3a8;--faint:#c79f80;--accent:#c2410c;--accent2:#b45309;--on-accent:#ffffff;--chip:#4d2812;--on-chip:#fff1e6;--pos:#fbbf24;--neg:#f87171;--danger:#991b1b;--warn:#92400e;--h1:#7c2d12;--h2:#c2410c;--h3:#92400e;--header-text:#ffffff;--menu-bg:rgba(255,255,255,.16);--side1:#2b1408;--side2:#33190d;--welcome-bg:#47220f;--welcome-line:#b45f2f;--welcome-muted:#f5d9c3;--honest-bg:#3a2a0c;--honest-line:#a16207;--honest-text:#fde68a;--det-line:#b45f2f;--wm-opacity:.15;--wm-filter:hue-rotate(-105deg) saturate(1.5)}
+html[data-theme="rose"]{--bg:#220a14;--panel:#351222;--inset:#180710;--line:#6e2a44;--text:#ffeef4;--muted:#edb8c9;--faint:#cc93a9;--accent:#be185d;--accent2:#9d174d;--on-accent:#ffffff;--chip:#4d1c31;--on-chip:#ffeef4;--pos:#f9a8d4;--neg:#fb7185;--danger:#991b1b;--warn:#92400e;--h1:#6d1039;--h2:#be185d;--h3:#831843;--header-text:#ffffff;--menu-bg:rgba(255,255,255,.16);--side1:#2b0e1c;--side2:#351222;--welcome-bg:#4a1830;--welcome-line:#b04a72;--welcome-muted:#f8d3e0;--honest-bg:#33270e;--honest-line:#92600f;--honest-text:#fde68a;--det-line:#b04a72;--wm-opacity:.15;--wm-filter:hue-rotate(185deg) saturate(1.4)}
+html[data-theme="gold"]{--bg:#1c1607;--panel:#2c2210;--inset:#130e04;--line:#6b5518;--text:#fff8e1;--muted:#e3d0a0;--faint:#bfa76f;--accent:#a16207;--accent2:#854d0e;--on-accent:#ffffff;--chip:#453613;--on-chip:#fff8e1;--pos:#facc15;--neg:#f87171;--danger:#991b1b;--warn:#92400e;--h1:#57400a;--h2:#a16207;--h3:#713f12;--header-text:#ffffff;--menu-bg:rgba(255,255,255,.16);--side1:#241b08;--side2:#2c2210;--welcome-bg:#3d2f0e;--welcome-line:#a8842a;--welcome-muted:#f0e0b3;--honest-bg:#3a2f0c;--honest-line:#a16207;--honest-text:#fde68a;--det-line:#a8842a;--wm-opacity:.16;--wm-filter:sepia(.65) saturate(1.8) hue-rotate(-12deg)}
+html[data-theme="dark"]{--bg:#000000;--panel:#141414;--inset:#050505;--line:#333333;--text:#f5f5f5;--muted:#bdbdbd;--faint:#9e9e9e;--accent:#f5f5f5;--accent2:#a3a3a3;--on-accent:#000000;--chip:#262626;--on-chip:#f5f5f5;--pos:#4ade80;--neg:#f87171;--danger:#991b1b;--warn:#92400e;--h1:#000000;--h2:#171717;--h3:#262626;--header-text:#ffffff;--menu-bg:rgba(255,255,255,.14);--side1:#050505;--side2:#141414;--welcome-bg:#171717;--welcome-line:#404040;--welcome-muted:#d4d4d4;--honest-bg:#26200c;--honest-line:#8a6d1e;--honest-text:#fde68a;--det-line:#525252;--wm-opacity:.13;--wm-filter:grayscale(1) brightness(1.7)}
+html[data-theme="light"]{--bg:#f6f7f9;--panel:#ffffff;--inset:#eef1f5;--line:#cbd5e1;--text:#16202e;--muted:#43566b;--faint:#52667a;--accent:#166534;--accent2:#b45309;--on-accent:#ffffff;--chip:#e2e8f0;--on-chip:#16202e;--pos:#15803d;--neg:#b91c1c;--danger:#b91c1c;--warn:#92400e;--h1:#ffffff;--h2:#eef6f0;--h3:#dcebdf;--header-text:#14532d;--menu-bg:rgba(20,83,45,.10);--side1:#ffffff;--side2:#f0f4f1;--welcome-bg:#e8f5ec;--welcome-line:#7fb893;--welcome-muted:#33503f;--honest-bg:#fff7e0;--honest-line:#c98f1f;--honest-text:#6b4e00;--det-line:#c98f1f;--wm-opacity:.10;--wm-filter:none}
+html[data-theme="rainbow"]{--bg:#14102e;--panel:#201a45;--inset:#100c26;--line:#4a3f8f;--text:#f5f2ff;--muted:#c9c2f2;--faint:#ada3e2;--accent:#7c3aed;--accent2:#db2777;--on-accent:#ffffff;--chip:#322a66;--on-chip:#f5f2ff;--pos:#4ade80;--neg:#fb7185;--danger:#991b1b;--warn:#92400e;--h1:#6d28d9;--h2:#db2777;--h3:#c2410c;--header-text:#ffffff;--menu-bg:rgba(255,255,255,.18);--side1:#1c1445;--side2:#201a45;--welcome-bg:#2a1e5e;--welcome-line:#7c5cd6;--welcome-muted:#ded7ff;--honest-bg:#33270e;--honest-line:#92600f;--honest-text:#fde68a;--det-line:#7c5cd6;--wm-opacity:.18;--wm-filter:saturate(1.9)}
+@keyframes rainbowShift{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+@keyframes wmHue{from{filter:saturate(1.9) hue-rotate(0deg)}to{filter:saturate(1.9) hue-rotate(360deg)}}
+html[data-theme="light"] .brand-logo,html[data-theme="light"] .side-logo,html[data-theme="light"] .welcome img{background:#14532d;border-radius:14px;padding:5px}
+html[data-theme="rainbow"] body{background:linear-gradient(125deg,#1a0f3c,#0c2a4d,#0d3b2e,#3d2a05,#3d0f2a,#1a0f3c);background-size:320% 320%;animation:rainbowShift 16s ease infinite}
+html[data-theme="rainbow"] header,html[data-theme="rainbow"] .nav-item.on,html[data-theme="rainbow"] .fab{background:linear-gradient(90deg,#6d28d9,#db2777,#ea580c,#ca8a04,#16a34a,#0284c7,#6d28d9);background-size:320% 100%;animation:rainbowShift 9s ease infinite}
+html[data-theme="rainbow"] body::before{animation:wmHue 14s linear infinite}
+body,.card,.item,.todo-form,.live-status,.det-card,.conn-card,.sheet,.welcome,.honest,input,select,textarea{transition:background-color .65s ease,color .65s ease,border-color .65s ease}
+#themeWash{position:fixed;inset:0;z-index:90;pointer-events:none;opacity:.32}
+.logo-pop{animation:logoPop .6s var(--ease)}
+@keyframes logoPop{0%{transform:scale(1) rotate(0)}40%{transform:scale(1.22) rotate(-6deg)}100%{transform:scale(1) rotate(0)}}
+/* Theme picker */
+.theme-head{font-size:13px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;margin:18px 4px 8px}
+.theme-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.theme-opt{display:flex;align-items:center;gap:8px;min-height:52px;padding:8px 10px;border-radius:14px;background:var(--inset);color:var(--text);border:2px solid var(--line);font-size:13px;font-weight:600;text-align:left;transition:transform .18s var(--ease),border-color .3s,background-color .65s ease,color .65s ease}
+.theme-opt:active{transform:scale(.96)}
+.theme-opt .sw{width:28px;height:28px;flex:0 0 auto;border-radius:50%;border:2px solid rgba(255,255,255,.55);box-shadow:0 2px 8px rgba(0,0,0,.35)}
+.theme-opt .tick{margin-left:auto;font-size:15px;visibility:hidden}
+.theme-opt.on{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent) inset}
+.theme-opt.on .tick{visibility:visible}
+body{margin:0;font-family:system-ui,Roboto,Arial,sans-serif;background:var(--bg);color:var(--text);overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;background:url(logo.png) center 56%/min(82vw,440px) no-repeat;opacity:var(--wm-opacity);filter:var(--wm-filter);transition:opacity .65s ease,filter .65s ease}
+.brand-logo{width:46px;height:46px;flex:0 0 auto;object-fit:contain}
+.side-logo{width:64px;height:64px;object-fit:contain;margin:2px 4px 6px}
+.welcome{background:var(--welcome-bg);border:1px solid var(--welcome-line);border-radius:18px;padding:20px 16px;text-align:center;margin-bottom:12px;animation:riseIn .45s var(--ease) both}
+.welcome img{width:84px;height:84px;object-fit:contain}
+.welcome .wt{font-size:18px;font-weight:700;margin-top:8px}
+.welcome .wm{font-size:14px;color:var(--welcome-muted);margin-top:6px;line-height:1.5}
+header{background:linear-gradient(135deg,var(--h1),var(--h2) 55%,var(--h3));color:var(--header-text);padding:14px 14px 12px;position:sticky;top:0;z-index:30;display:flex;gap:12px;align-items:center;box-shadow:0 4px 18px rgba(0,0,0,.35)}
+#menuBtn{width:48px;height:48px;min-height:48px;border-radius:14px;background:var(--menu-bg);color:var(--header-text);font-size:24px;line-height:1;padding:0;flex:0 0 auto}
+h1{margin:0;font-size:21px} .sub{opacity:.92;font-size:13px;margin-top:2px}
+main{padding:14px 14px 96px;max-width:760px;margin:auto;position:relative;z-index:1}
+.page{display:none}
+.page.active{display:block;animation:pageIn .38s var(--ease)}
+@keyframes pageIn{from{opacity:0;transform:translateX(26px)}to{opacity:1;transform:none}}
+@keyframes riseIn{from{opacity:0;transform:translateY(14px) scale(.98)}to{opacity:1;transform:none}}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:13px;animation:riseIn .45s var(--ease) both}
+.cards .card:nth-child(2){animation-delay:.06s}.cards .card:nth-child(3){animation-delay:.12s}.cards .card:nth-child(4){animation-delay:.18s}
+.card .lab{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.card .val{font-size:20px;font-weight:700;margin-top:4px}
+.card .note{font-size:12px;color:var(--muted);margin-top:2px}
+h2{font-size:17px;margin:20px 0 8px}
+.page>h2:first-child{margin-top:2px;font-size:20px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+input,select,textarea{background:var(--inset);color:var(--text);border:1px solid var(--line);border-radius:12px;padding:11px;font-size:15px;min-height:48px}
+input[type=search]{flex:1;min-width:140px}
+button{position:relative;overflow:hidden;background:var(--accent);color:var(--on-accent);border:0;border-radius:12px;padding:11px 14px;font-size:15px;min-height:48px;cursor:pointer;transition:transform .16s var(--ease),filter .16s,background-color .65s ease,color .65s ease}
+button:active{transform:scale(.96);filter:brightness(1.18)}
+button.ghost{background:var(--chip);color:var(--on-chip)} button.warn{background:var(--danger);color:#fff}
+button.small{padding:8px 12px;min-height:44px;font-size:13px}
+.ripple{position:absolute;border-radius:50%;background:rgba(255,255,255,.45);transform:scale(0);animation:rip .55s ease-out forwards;pointer-events:none}
+@keyframes rip{to{transform:scale(2.6);opacity:0}}
+.chip{background:var(--chip);color:var(--on-chip);border-radius:999px;padding:10px 15px;min-height:44px;font-size:14px}
+.chip.on{background:var(--accent);color:var(--on-accent)}
+.item{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:12px;margin:8px 0;display:flex;gap:10px;align-items:flex-start;animation:riseIn .4s var(--ease) both}
+.item .grow{flex:1;min-width:0}.item .t{font-weight:600}.item .m{font-size:13px;color:var(--muted);margin-top:2px}
+.amt{font-weight:700;white-space:nowrap}.pos{color:var(--pos)}.neg{color:var(--neg)}
+.badge{font-size:11px;padding:2px 8px;border-radius:999px;background:var(--chip);color:var(--on-chip);white-space:nowrap}
+.badge.over{background:var(--danger);color:#fff}.badge.due{background:var(--warn);color:#fff}.badge.paid{background:var(--accent);color:var(--on-accent)}
+.badge.pri-high{background:var(--danger);color:#fff}.badge.pri-medium{background:var(--warn);color:#fff}.badge.pri-low{background:#155e75;color:#fff}
+#modal-backdrop{position:fixed;inset:0;background:rgba(0,0,0,.65);display:flex;align-items:flex-end;justify-content:center;z-index:60;animation:fadeIn .25s ease}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+.sheet{background:var(--panel);width:100%;max-width:560px;border-radius:20px 20px 0 0;padding:18px;max-height:92vh;overflow:auto;animation:sheetUp .38s var(--ease)}
+@keyframes sheetUp{from{transform:translateY(70px);opacity:.4}to{transform:none;opacity:1}}
+.sheet label{display:block;font-size:13px;color:var(--muted);margin:12px 0 4px}
+.sheet input,.sheet select,.sheet textarea{width:100%}
+.fab{position:fixed;right:16px;bottom:18px;width:62px;height:62px;min-height:62px;border-radius:50%;font-size:30px;box-shadow:0 8px 24px rgba(0,0,0,.55);z-index:25;transition:transform .2s var(--ease)}
+.fab:active{transform:scale(.9) rotate(90deg)}
+.bar-row{display:flex;align-items:center;gap:8px;margin:8px 0;font-size:13px}
+.bar-row .bl{width:74px;color:var(--muted)}.bar-track{flex:1;background:var(--inset);border-radius:6px;height:18px;overflow:hidden;display:flex}
+.bar-in{background:var(--pos);height:100%;width:0;transition:width .85s var(--ease)}
+.bar-out{background:var(--neg);height:100%;width:0;transition:width .85s var(--ease)}
+.empty{color:var(--muted);text-align:center;padding:24px 8px;animation:riseIn .4s var(--ease)}
+footer{color:var(--faint);font-size:12px;text-align:center;padding:14px 10px}
+.copyright{font-size:11px;color:var(--faint);text-align:center;margin-top:6px;letter-spacing:.01em}
+/* Sidebar (slide bar) */
+#sideOverlay{position:fixed;inset:0;background:rgba(2,6,23,.62);z-index:40;opacity:0;transition:opacity .32s ease}
+#sideOverlay.open{opacity:1}
+#sidebar{position:fixed;top:0;left:0;bottom:0;width:min(82vw,300px);background:linear-gradient(180deg,var(--side1),var(--side2) 55%);color:var(--text);border-right:1px solid var(--line);z-index:50;transform:translateX(-105%);transition:transform .38s var(--ease),color .65s ease,border-color .65s ease;box-shadow:12px 0 34px rgba(0,0,0,.5);display:flex;flex-direction:column;padding:18px 14px calc(18px + env(safe-area-inset-bottom));overflow-y:auto}
+#sidebar.open{transform:none}
+#sidebar .brand{font-size:19px;font-weight:700;margin:2px 4px 2px}
+#sidebar .brand-sub{font-size:12px;color:var(--muted);margin:0 4px 16px}
+.nav-item{display:flex;align-items:center;gap:13px;width:100%;min-height:54px;text-align:left;background:transparent;color:var(--text);border-radius:14px;padding:12px 14px;font-size:16px;margin:3px 0;transition:transform .18s var(--ease),background-color .3s,color .65s ease}
+.nav-item .ico{font-size:20px;width:26px;text-align:center;flex:0 0 auto}
+.nav-item:active{transform:scale(.97)}
+.nav-item.on{background:linear-gradient(90deg,var(--accent),var(--accent2));color:var(--on-accent);font-weight:700;box-shadow:0 6px 16px rgba(0,0,0,.35)}
+#sidebar .side-foot{margin-top:auto;font-size:12px;color:var(--muted);padding:14px 4px 0}
+/* Todo */
+.todo-form{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:13px;animation:riseIn .4s var(--ease)}
+.todo-form input[type=text]{width:100%}
+.todo-form .row{margin-top:9px}
+.todo-form select,.todo-form input[type=date]{flex:1;min-width:120px}
+.todo-check{width:48px;height:48px;min-height:48px;flex:0 0 auto;border-radius:14px;background:var(--inset);border:2px solid var(--line);font-size:22px;padding:0;color:var(--pos)}
+.todo-done .t{text-decoration:line-through;color:var(--muted)}
+/* Live updates */
+.live-status{display:flex;gap:12px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:16px;margin:10px 0;animation:riseIn .45s var(--ease) both}
+.live-dot{width:18px;height:18px;border-radius:50%;flex:0 0 auto;background:#991b1b;box-shadow:0 0 0 5px rgba(153,27,27,.25)}
+.live-dot.on{background:#22c55e;box-shadow:0 0 0 5px rgba(34,197,94,.25)}
+.det-card{background:var(--panel);border:1px solid var(--det-line);border-radius:18px;padding:16px;margin:10px 0;animation:riseIn .45s var(--ease) both}
+.det-card .t{font-weight:700;font-size:16px}
+.det-card .m{font-size:13px;color:var(--muted);margin-top:3px;line-height:1.45}
+.det-card .raw{font-size:12px;color:var(--faint);margin-top:8px;background:var(--inset);border-radius:10px;padding:9px 11px;word-break:break-word}
+/* Connectors */
+.conn-card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:16px;margin:10px 0;display:flex;gap:14px;align-items:center;animation:riseIn .45s var(--ease) both}
+.conn-card:nth-child(3){animation-delay:.07s}.conn-card:nth-child(4){animation-delay:.14s}
+.conn-logo{width:56px;height:56px;flex:0 0 auto;border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:26px;font-weight:800;color:#fff}
+.conn-card .grow{flex:1;min-width:0}
+.conn-card .t{font-weight:700;font-size:17px}
+.conn-card .m{font-size:13px;color:var(--muted);margin-top:3px}
+.honest{background:var(--honest-bg);border:1px solid var(--honest-line);color:var(--honest-text);border-radius:14px;padding:12px 14px;font-size:14px;line-height:1.45;animation:riseIn .4s var(--ease)}
+#toast{position:fixed;left:50%;bottom:96px;transform:translate(-50%,20px);background:var(--inset);border:1px solid var(--line);color:var(--text);padding:12px 18px;border-radius:999px;font-size:14px;z-index:70;opacity:0;pointer-events:none;transition:opacity .3s,transform .3s var(--ease);max-width:92vw;text-align:center}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+@media (prefers-reduced-motion:reduce){
+ *,*::before,*::after{animation-duration:.001s !important;animation-delay:0s !important;transition-duration:.001s !important}
+}
+</style></head><body>
+<header>
+<button id="menuBtn" aria-label="Open menu" aria-expanded="false">☰</button>
+<img class="brand-logo" src="logo.png" alt="FT logo"><div><h1>Financial Tracker</h1><div class="sub" id="pageSub">Dashboard — for everyone</div></div>
+</header>
+
+<div id="sideOverlay" hidden></div>
+<nav id="sidebar" aria-label="Main menu" aria-hidden="true">
+<img class="side-logo" src="logo.png" alt="FT logo">
+<div class="brand">Financial Tracker</div>
+<div class="brand-sub">Financial Tracker — for everyone<br>Bills · Income · Expenses · Todo</div>
+<button class="nav-item on" data-page="dashboard"><span class="ico">🏠</span>Dashboard</button>
+<button class="nav-item" data-page="bills"><span class="ico">🧾</span>Bills</button>
+<button class="nav-item" data-page="income"><span class="ico">📥</span>Income</button>
+<button class="nav-item" data-page="expenses"><span class="ico">📤</span>Expenses</button>
+<button class="nav-item" data-page="todo"><span class="ico">✅</span>Todo</button>
+<button class="nav-item" data-page="connectors"><span class="ico">🔌</span>Connectors</button>
+<button class="nav-item" data-page="live"><span class="ico">🔔</span>Live updates</button>
+<button class="nav-item" data-page="monthly"><span class="ico">📊</span>Monthly</button>
+<div class="theme-head" id="themeHead">🎨 Theme</div>
+<div class="theme-grid" id="themeGrid" role="group" aria-labelledby="themeHead"></div>
+</nav>
+
+<main>
+<section class="page active" id="page-dashboard">
+<div class="welcome" id="welcome" hidden><img src="logo.png" alt="FT logo"><div class="wt">Welcome to Financial Tracker — for everyone 👋</div><div class="wm">No entries yet. Tap <b>+</b> to add your first bill, income or expense.<br>Your bills, money and todos — all in one place.</div></div>
+<section class="cards" id="dash"></section>
+<h2>Entries</h2>
+<div class="row">
+<input type="search" id="q" placeholder="Search…" aria-label="Search">
+<select id="fType" aria-label="Type filter"><option value="">All types</option><option value="bill">Bills</option><option value="income">Income</option><option value="expense">Expenses</option></select>
+<select id="fMonth" aria-label="Month filter"><option value="">All months</option></select>
+</div>
+<div class="row" style="margin-top:8px" id="chips">
+<button class="chip on" data-f="all">All</button><button class="chip" data-f="unpaid">Unpaid bills</button>
+<button class="chip" data-f="overdue">Overdue</button><button class="chip" data-f="paid">Paid</button>
+</div>
+<div id="list"></div>
+</section>
+
+<section class="page" id="page-bills">
+<h2>🧾 Bills</h2>
+<div id="list-bills"></div>
+</section>
+
+<section class="page" id="page-income">
+<h2>📥 Income</h2>
+<div id="list-income"></div>
+</section>
+
+<section class="page" id="page-expenses">
+<h2>📤 Expenses</h2>
+<div id="list-expenses"></div>
+</section>
+
+<section class="page" id="page-todo">
+<h2>✅ Todo list</h2>
+<div class="todo-form">
+<input type="text" id="todoTitle" placeholder="What needs doing?" aria-label="Todo title">
+<div class="row">
+<select id="todoPri" aria-label="Priority"><option value="high">🔴 High priority</option><option value="medium" selected>🟠 Medium priority</option><option value="low">🔵 Low priority</option></select>
+<input type="date" id="todoDue" aria-label="Due date">
+</div>
+<div class="row" style="margin-top:10px">
+<button id="todoSave" style="flex:1">Add todo</button>
+<button class="ghost" id="todoCancel" hidden>Cancel edit</button>
+</div>
+</div>
+<div id="todoList"></div>
+</section>
+
+<section class="page" id="page-connectors">
+<h2>🔌 Connectors</h2>
+<div class="honest">Opens app — transactions don't auto-sync. These are shortcuts that open the official apps on your phone. Financial Tracker cannot connect to CRED, Google Pay or PhonePe accounts, and it will never ask for your UPI PIN, password or card details. Add entries here yourself after paying.</div>
+<div id="connList"></div>
+</section>
+
+<section class="page" id="page-live">
+<h2>🔔 Live updates</h2>
+<div class="honest">Auto-update bills from your phone notifications — safely. When you enable notification access, this app checks bill notices (bank / card / CRED / Paytm / Google Pay / PhonePe) <b>on this phone only</b> and queues them below as “Detected from notifications”. Nothing is changed until you tap <b>Accept</b>. Nothing leaves your phone. OTPs and personal chats are ignored. It never asks for your UPI PIN, password or card details.</div>
+<div class="live-status">
+<div class="live-dot" id="liveDot"></div>
+<div style="flex:1;min-width:0">
+<div style="font-weight:700" id="liveStatusTitle">Checking notification access…</div>
+<div style="font-size:13px;color:var(--muted);margin-top:2px" id="liveStatusText"></div>
+</div>
+</div>
+<button id="liveEnableBtn" style="width:100%">Enable notification access</button>
+<div style="font-size:13px;color:var(--muted);margin-top:10px;line-height:1.5">Steps: tap the button → <b>Settings → Notification access</b> → turn ON <b>Financial Tracker</b> → come back here. You can turn it off anytime in the same Settings screen.</div>
+<h2>Detected from notifications</h2>
+<div id="detectedList"></div>
+</section>
+
+<section class="page" id="page-monthly">
+<h2>📊 Monthly summary</h2>
+<div class="card" id="chart"></div>
+<div id="monthTable"></div>
+</section>
+
+<footer><div class="copyright">© Copyrights @ dheerajbaskaran.</div></footer>
+</main>
+<button class="fab" id="addBtn" aria-label="Add entry">+</button>
+<div id="toast" role="status"></div>
+
+<div id="modal-backdrop" hidden>
+<div class="sheet" role="dialog" aria-label="Entry form">
+<h2 id="formTitle" style="margin-top:0">Add entry</h2>
+<label>Type</label>
+<select id="eType"><option value="bill">Bill</option><option value="income">Income</option><option value="expense">Expense</option></select>
+<label>Title</label><input id="eTitle" placeholder="e.g. Electricity bill">
+<label>Amount (₹) — leave blank if unknown</label><input id="eAmt" type="number" inputmode="decimal" min="0" step="0.01" placeholder="0.00">
+<label>Category</label>
+<select id="eCat"><option>Credit Card</option><option>Insurance</option><option>Utilities</option><option>Rent</option><option>Loan/EMI</option><option>Food</option><option>Travel</option><option>Shopping</option><option>Health</option><option>Salary</option><option>Business</option><option>Other</option></select>
+<label>Date / due date</label><input id="eDate" type="date">
+<label>Reminder date (optional)</label><input id="eRem" type="date">
+<label>Note (optional)</label><textarea id="eNote" rows="2"></textarea>
+<div class="row" style="margin-top:16px">
+<button id="saveBtn" style="flex:1">Save</button>
+<button class="ghost" id="cancelBtn">Cancel</button>
+<button class="warn" id="delBtn" hidden>Delete</button>
+</div>
+</div></div>
+
+<script>
+"use strict";
+var KEY="financial-tracker-v1";
+var CONNECTORS=[
+ {name:"CRED",initial:"C",color:"#3b0764",pkg:"com.dreamplug.androidapp",desc:"Credit-card bill payments"},
+ {name:"Google Pay",initial:"G",color:"#14532d",pkg:"com.google.android.apps.nfc.payment",desc:"UPI payments"},
+ {name:"PhonePe",initial:"P",color:"#4c1d95",pkg:"com.phonepe.app",desc:"UPI payments"}
+];
+function load(){try{var raw=localStorage.getItem(KEY);if(raw){var d=JSON.parse(raw);if(d&&d.entries)return d;}}catch(e){}return null;}
+function save(){try{localStorage.setItem(KEY,JSON.stringify({entries:entries,todos:todos}));}catch(e){}}
+var stored=load();
+var entries,todos;
+if(stored){entries=stored.entries;todos=Array.isArray(stored.todos)?stored.todos:[];
+ /* v2.0 migration: remove only the previously seeded starter bills (matched
+    by their seed ids) so the app is generic for everyone. User-added entries
+    and todos are preserved untouched. Idempotent: nothing is ever re-seeded. */
+ var SEEDED_IDS={"seed-bobcard":1,"seed-axis":1,"seed-sbi":1,"seed-ciaz":1};
+ var before=entries.length;
+ entries=entries.filter(function(e){return !(e&&SEEDED_IDS[e.id]);});
+ if(entries.length!==before)save();
+}
+else{entries=[];todos=[];save();}
+var filter="all",editingId=null,editingTodoId=null,currentPage="dashboard";
+var reduced=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+function $(id){return document.getElementById(id);}
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+function inr(n){if(n==null||isNaN(n))return"Unknown";return"₹"+Number(n).toLocaleString("en-IN",{minimumFractionDigits:(n%1?2:0),maximumFractionDigits:2});}
+function todayStr(){var d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");}
+function fmtDate(s){if(!s)return"";var p=s.split("-");var months=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];return Number(p[2])+" "+months[Number(p[1])-1]+" "+p[0];}
+function monthKey(s){return s?s.slice(0,7):"";}
+function monthLabel(k){var p=k.split("-");var months=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];return months[Number(p[1])-1]+" "+p[0];}
+var toastTimer=null;
+function toast(msg){var t=$("toast");t.textContent=msg;t.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(function(){t.classList.remove("show");},2600);}
+
+/* Touch ripple on options/buttons */
+document.addEventListener("pointerdown",function(ev){
+ if(reduced)return;
+ var b=ev.target.closest("button");if(!b)return;
+ var r=b.getBoundingClientRect(),d=Math.max(r.width,r.height);
+ var s=document.createElement("span");s.className="ripple";
+ s.style.width=s.style.height=d+"px";
+ s.style.left=(ev.clientX-r.left-d/2)+"px";s.style.top=(ev.clientY-r.top-d/2)+"px";
+ b.appendChild(s);setTimeout(function(){s.remove();},600);
+});
+
+/* Sidebar navigation */
+var PAGE_LABELS={dashboard:"Dashboard — for everyone",bills:"Bills",income:"Income",expenses:"Expenses",todo:"Todo",connectors:"Connectors",live:"Live updates",monthly:"Monthly"};
+function openSidebar(){
+ var sb=$("sidebar"),ov=$("sideOverlay");
+ ov.hidden=false;sb.setAttribute("aria-hidden","false");$("menuBtn").setAttribute("aria-expanded","true");
+ requestAnimationFrame(function(){sb.classList.add("open");ov.classList.add("open");});
+}
+function closeSidebar(){
+ var sb=$("sidebar"),ov=$("sideOverlay");
+ sb.classList.remove("open");ov.classList.remove("open");
+ sb.setAttribute("aria-hidden","true");$("menuBtn").setAttribute("aria-expanded","false");
+ setTimeout(function(){if(!sb.classList.contains("open"))ov.hidden=true;},reduced?0:340);
+}
+function sidebarOpen(){return $("sidebar").classList.contains("open");}
+$("menuBtn").addEventListener("click",function(){sidebarOpen()?closeSidebar():openSidebar();});
+$("sideOverlay").addEventListener("click",closeSidebar);
+function showPage(name){
+ currentPage=name;
+ Array.prototype.forEach.call(document.querySelectorAll(".page"),function(p){p.classList.toggle("active",p.id==="page-"+name);});
+ Array.prototype.forEach.call(document.querySelectorAll(".nav-item"),function(n){
+  var on=n.getAttribute("data-page")===name;n.classList.toggle("on",on);
+  if(on)n.setAttribute("aria-current","page");else n.removeAttribute("aria-current");
+ });
+ $("pageSub").textContent=PAGE_LABELS[name];
+ $("addBtn").hidden=(name==="connectors"||name==="monthly"||name==="live");
+ if(name==="live")renderLive();
+ window.scrollTo(0,0);
+ if(name==="monthly")renderChart();
+}
+$("sidebar").addEventListener("click",function(ev){
+ var b=ev.target.closest(".nav-item");if(!b)return;
+ showPage(b.getAttribute("data-page"));closeSidebar();
+});
+/* Swipe from left edge opens, swipe left closes */
+var touchX=null,touchY=null;
+document.addEventListener("touchstart",function(ev){touchX=ev.touches[0].clientX;touchY=ev.touches[0].clientY;},{passive:true});
+document.addEventListener("touchend",function(ev){
+ if(touchX==null)return;
+ var dx=ev.changedTouches[0].clientX-touchX,dy=Math.abs(ev.changedTouches[0].clientY-touchY);
+ if(dy<60){
+  if(!sidebarOpen()&&touchX<28&&dx>60)openSidebar();
+  else if(sidebarOpen()&&dx<-60)closeSidebar();
+ }
+ touchX=touchY=null;
+},{passive:true});
+
+function animateCounters(){
+ Array.prototype.forEach.call(document.querySelectorAll(".card .val[data-count]"),function(el){
+  var target=Number(el.getAttribute("data-count")),money=el.getAttribute("data-money")==="1";
+  if(reduced||!target){el.textContent=money?inr(target):String(target);return;}
+  var start=null,dur=620;
+  function step(ts){
+   if(!start)start=ts;
+   var p=Math.min(1,(ts-start)/dur),eased=1-Math.pow(1-p,3),v=target*eased;
+   el.textContent=money?inr(Math.round(v*100)/100):String(Math.round(v));
+   if(p<1)requestAnimationFrame(step);else el.textContent=money?inr(target):String(target);
+  }
+  requestAnimationFrame(step);
+  setTimeout(function(){el.textContent=money?inr(target):String(target);},dur+80);
+ });
+}
+function render(){
+ var t=todayStr();
+ var in7=new Date();in7.setDate(in7.getDate()+7);
+ var in7s=in7.getFullYear()+"-"+String(in7.getMonth()+1).padStart(2,"0")+"-"+String(in7.getDate()).padStart(2,"0");
+ var thisMonth=t.slice(0,7);
+ var unpaid=entries.filter(function(e){return e.type==="bill"&&!e.paid;});
+ var known=unpaid.reduce(function(s,e){return s+(e.amount||0);},0);
+ var unknown=unpaid.filter(function(e){return e.amount==null;}).length;
+ var week=unpaid.filter(function(e){return e.date&&e.date<=in7s;});
+ var weekAmt=week.reduce(function(s,e){return s+(e.amount||0);},0);
+ var overdue=unpaid.filter(function(e){return e.date&&e.date<t;});
+ var inc=entries.filter(function(e){return e.type==="income"&&monthKey(e.date)===thisMonth;}).reduce(function(s,e){return s+(e.amount||0);},0);
+ var exp=entries.filter(function(e){return e.type==="expense"&&monthKey(e.date)===thisMonth;}).reduce(function(s,e){return s+(e.amount||0);},0);
+ var openTodos=todos.filter(function(x){return !x.done;}).length;
+ $("dash").innerHTML=
+  card("Unpaid bills (known)",known,true,unpaid.length+" bills"+(unknown?", "+unknown+" amount unknown":""))+
+  card("Due in 7 days",weekAmt,true,week.length+" bill(s)")+
+  card("Overdue",overdue.length,false,overdue.length?"Needs attention":"Nothing overdue")+
+  card("This month net",inc-exp,true,"Income "+inr(inc)+" · Expenses "+inr(exp))+
+  card("Open todos",openTodos,false,openTodos?"Tap ☰ → Todo":"All done 🎉");
+ animateCounters();
+ $("welcome").hidden=entries.length>0;
+ renderChart();renderMonths();renderList();renderTodos();
+}
+function card(l,v,money,n){return '<div class="card"><div class="lab">'+l+'</div><div class="val" data-count="'+v+'" data-money="'+(money?1:0)+'">'+(money?inr(v):v)+'</div><div class="note">'+n+'</div></div>';}
+function renderChart(){
+ var by={};
+ entries.forEach(function(e){var k=monthKey(e.date);if(!k)return;by[k]=by[k]||{inc:0,out:0};
+  if(e.type==="income")by[k].inc+=e.amount||0;
+  else if(e.type==="expense")by[k].out+=e.amount||0;
+  else if(e.type==="bill"&&e.paid)by[k].out+=e.amount||0;});
+ var keys=Object.keys(by).sort().slice(-6);
+ if(!keys.length){$("chart").innerHTML='<div class="empty">No monthly data yet</div>';$("monthTable").innerHTML="";return;}
+ var max=1;keys.forEach(function(k){max=Math.max(max,by[k].inc,by[k].out);});
+ $("chart").innerHTML=keys.map(function(k){
+  return '<div class="bar-row"><div class="bl">'+monthLabel(k)+'</div><div class="bar-track">'+
+   '<div class="bar-in" data-w="'+(by[k].inc/max*50)+'"></div>'+
+   '<div class="bar-out" data-w="'+(by[k].out/max*50)+'"></div></div>'+
+   '<div>'+inr(by[k].inc-by[k].out)+'</div></div>';
+ }).join("")+'<div class="note" style="font-size:12px;color:var(--muted)">Green = income · Red = expenses + paid bills · right = net</div>';
+ requestAnimationFrame(function(){requestAnimationFrame(function(){
+  Array.prototype.forEach.call(document.querySelectorAll(".bar-in,.bar-out"),function(b){b.style.width=b.getAttribute("data-w")+"%";});
+ });});
+ $("monthTable").innerHTML=keys.slice().reverse().map(function(k){
+  return '<div class="item"><div class="grow"><div class="t">'+monthLabel(k)+'</div>'+
+   '<div class="m">Income '+inr(by[k].inc)+' · Out '+inr(by[k].out)+'</div></div>'+
+   '<div class="amt '+(by[k].inc-by[k].out>=0?"pos":"neg")+'">'+inr(by[k].inc-by[k].out)+'</div></div>';
+ }).join("");
+}
+function renderMonths(){
+ var sel=$("fMonth"),cur=sel.value,keys={};
+ entries.forEach(function(e){var k=monthKey(e.date);if(k)keys[k]=1;});
+ sel.innerHTML='<option value="">All months</option>'+Object.keys(keys).sort().map(function(k){
+  return '<option value="'+k+'"'+(k===cur?" selected":"")+'>'+monthLabel(k)+'</option>';}).join("");
+}
+function entryHtml(e,t){
+ var badge="",cls="";
+ if(e.type==="bill"){if(e.paid){badge="Paid";cls="paid";}else if(e.date&&e.date<t){badge="Overdue";cls="over";}else{badge="Unpaid";cls="due";}}
+ var sign=e.type==="income"?"+":"−";
+ var amt=e.amount==null?"Unknown":sign+inr(e.amount);
+ var amtCls=e.type==="income"?"pos":"neg";
+ return '<div class="item"><div class="grow"><div class="t">'+esc(e.title)+' '+(badge?'<span class="badge '+cls+'">'+badge+'</span>':"")+'</div>'+
+  '<div class="m">'+esc(e.category)+' · '+fmtDate(e.date)+(e.reminder?" · Reminder "+fmtDate(e.reminder):"")+(e.note?" · "+esc(e.note):"")+'</div>'+
+  '<div class="row" style="margin-top:8px">'+
+  (e.type==="bill"?'<button class="small '+(e.paid?"ghost":"")+'" data-act="toggle" data-id="'+e.id+'">'+(e.paid?"Mark unpaid":"Mark paid")+'</button>':"")+
+  '<button class="small ghost" data-act="edit" data-id="'+e.id+'">Edit</button>'+
+  '<button class="small warn" data-act="del" data-id="'+e.id+'">Delete</button></div></div>'+
+  '<div class="amt '+amtCls+'">'+amt+'</div></div>';
+}
+function renderList(){
+ var t=todayStr(),q=$("q").value.trim().toLowerCase(),ft=$("fType").value,fm=$("fMonth").value;
+ var list=entries.filter(function(e){
+  if(ft&&e.type!==ft)return false;
+  if(fm&&monthKey(e.date)!==fm)return false;
+  if(filter==="unpaid"&&!(e.type==="bill"&&!e.paid))return false;
+  if(filter==="paid"&&!(e.type==="bill"&&e.paid))return false;
+  if(filter==="overdue"&&!(e.type==="bill"&&!e.paid&&e.date&&e.date<t))return false;
+  if(q&&(e.title+" "+e.category+" "+(e.note||"")).toLowerCase().indexOf(q)<0)return false;
+  return true;
+ }).sort(function(a,b){return (a.date||"9999")<(b.date||"9999")?-1:1;});
+ $("list").innerHTML=list.length?list.map(function(e){return entryHtml(e,t);}).join("")
+  :(entries.length?'<div class="empty">No entries match. Tap + to add one.</div>'
+    :'<div class="empty">Nothing here yet — tap + to add your first entry.</div>');
+ ["bill","income","expense"].forEach(function(type){
+  var sub=entries.filter(function(e){return e.type===type;})
+   .sort(function(a,b){return (a.date||"9999")<(b.date||"9999")?-1:1;});
+  var el=$("list-"+({bill:"bills",income:"income",expense:"expenses"}[type]));
+  el.innerHTML=sub.length?sub.map(function(e){return entryHtml(e,t);}).join("")
+   :'<div class="empty">No '+type+' entries yet. Tap + to add your first one.</div>';
+ });
+}
+document.addEventListener("click",function(ev){
+ var b=ev.target.closest("button[data-act]");if(!b)return;
+ var id=b.getAttribute("data-id"),act=b.getAttribute("data-act");
+ var e=entries.find(function(x){return x.id===id;});if(!e)return;
+ if(act==="toggle"){e.paid=!e.paid;save();render();toast(e.paid?"Marked paid ✓":"Marked unpaid");}
+ else if(act==="del"){if(confirm("Delete “"+e.title+"”?")){entries=entries.filter(function(x){return x.id!==id;});save();render();}}
+ else if(act==="edit"){openForm(e);}
+});
+$("chips").addEventListener("click",function(ev){
+ var b=ev.target.closest("button[data-f]");if(!b)return;
+ filter=b.getAttribute("data-f");
+ Array.prototype.forEach.call($("chips").children,function(c){c.classList.toggle("on",c===b);});
+ renderList();
+});
+$("q").addEventListener("input",renderList);
+$("fType").addEventListener("change",renderList);
+$("fMonth").addEventListener("change",renderList);
+
+/* Todo */
+var PRI_RANK={high:0,medium:1,low:2};
+function renderTodos(){
+ var t=todayStr();
+ var list=todos.slice().sort(function(a,b){
+  if(a.done!==b.done)return a.done?1:-1;
+  var da=a.due||"9999-99-99",db=b.due||"9999-99-99";
+  if(da!==db)return da<db?-1:1;
+  return (PRI_RANK[a.priority]||1)-(PRI_RANK[b.priority]||1);
+ });
+ if(!list.length){$("todoList").innerHTML='<div class="empty">No todos yet. Add your first one above.</div>';return;}
+ $("todoList").innerHTML=list.map(function(x){
+  var overdue=!x.done&&x.due&&x.due<t;
+  return '<div class="item'+(x.done?" todo-done":"")+'">'+
+   '<button class="todo-check" data-tact="toggle" data-id="'+x.id+'" aria-label="'+(x.done?"Mark not done":"Mark done")+'">'+(x.done?"✓":"")+'</button>'+
+   '<div class="grow"><div class="t">'+esc(x.title)+' <span class="badge pri-'+x.priority+'">'+x.priority+'</span>'+
+   (overdue?' <span class="badge over">Overdue</span>':"")+'</div>'+
+   '<div class="m">'+(x.due?"Due "+fmtDate(x.due):"No due date")+(x.done?" · Done":"")+'</div>'+
+   '<div class="row" style="margin-top:8px">'+
+   '<button class="small ghost" data-tact="edit" data-id="'+x.id+'">Edit</button>'+
+   '<button class="small warn" data-tact="del" data-id="'+x.id+'">Delete</button></div></div></div>';
+ }).join("");
+}
+function resetTodoForm(){
+ editingTodoId=null;$("todoTitle").value="";$("todoPri").value="medium";$("todoDue").value="";
+ $("todoSave").textContent="Add todo";$("todoCancel").hidden=true;
+}
+$("todoSave").addEventListener("click",function(){
+ var title=$("todoTitle").value.trim();
+ if(!title){alert("Please enter a todo.");return;}
+ var data={title:title,priority:$("todoPri").value,due:$("todoDue").value||""};
+ if(editingTodoId){
+  var x=todos.find(function(y){return y.id===editingTodoId;});
+  if(x)Object.assign(x,data);
+  toast("Todo updated ✓");
+ }else{
+  data.id="t"+Date.now()+Math.floor(Math.random()*999);data.done=false;todos.push(data);
+  toast("Todo added ✓");
+ }
+ save();resetTodoForm();render();
+});
+$("todoCancel").addEventListener("click",resetTodoForm);
+$("todoTitle").addEventListener("keydown",function(ev){if(ev.key==="Enter")$("todoSave").click();});
+$("todoList").addEventListener("click",function(ev){
+ var b=ev.target.closest("button[data-tact]");if(!b)return;
+ var id=b.getAttribute("data-id"),act=b.getAttribute("data-tact");
+ var x=todos.find(function(y){return y.id===id;});if(!x)return;
+ if(act==="toggle"){x.done=!x.done;save();render();toast(x.done?"Done 🎉":"Marked not done");}
+ else if(act==="del"){if(confirm("Delete todo “"+x.title+"”?")){todos=todos.filter(function(y){return y.id!==id;});if(editingTodoId===id)resetTodoForm();save();render();}}
+ else if(act==="edit"){
+  editingTodoId=id;$("todoTitle").value=x.title;$("todoPri").value=x.priority;$("todoDue").value=x.due||"";
+  $("todoSave").textContent="Save todo";$("todoCancel").hidden=false;
+  window.scrollTo(0,0);$("todoTitle").focus();
+ }
+});
+
+/* Connectors: open official app only — no account connection, no sync. */
+function renderConnectors(){
+ $("connList").innerHTML=CONNECTORS.map(function(c,i){
+  return '<div class="conn-card"><div class="conn-logo" style="background:'+c.color+'">'+c.initial+'</div>'+
+   '<div class="grow"><div class="t">'+c.name+'</div><div class="m">'+c.desc+'</div>'+
+   '<div class="m">Opens app — transactions don\'t auto-sync</div></div>'+
+   '<button data-conn="'+i+'">Open '+c.name+'</button></div>';
+ }).join("");
+}
+$("connList").addEventListener("click",function(ev){
+ var b=ev.target.closest("button[data-conn]");if(!b)return;
+ var c=CONNECTORS[Number(b.getAttribute("data-conn"))];
+ var storeUrl="https://play.google.com/store/apps/details?id="+c.pkg;
+ toast("Opening "+c.name+"…");
+ if(window.AndroidBridge&&window.AndroidBridge.openApp){
+  var launched=false;
+  try{launched=window.AndroidBridge.openApp(c.pkg);}catch(e){}
+  if(!launched){
+   toast(c.name+" app not found — opening Play Store");
+   try{window.AndroidBridge.openUrl(storeUrl);}catch(e){window.location.href=storeUrl;}
+  }
+ }else{
+  var fallback=setTimeout(function(){window.location.href=storeUrl;},1400);
+  document.addEventListener("visibilitychange",function h(){
+   if(document.hidden){clearTimeout(fallback);document.removeEventListener("visibilitychange",h);}
+  });
+  window.location.href="intent://open#Intent;package="+c.pkg+
+   ";S.browser_fallback_url="+encodeURIComponent(storeUrl)+";end";
+ }
+});
+
+/* Entry form */
+function openForm(e,presetType){
+ editingId=e?e.id:null;
+ $("formTitle").textContent=e?"Edit entry":"Add entry";
+ $("eType").value=e?e.type:(presetType||"bill");
+ $("eTitle").value=e?e.title:"";
+ $("eAmt").value=e&&e.amount!=null?e.amount:"";
+ $("eCat").value=e?e.category:"Other";
+ $("eDate").value=e?e.date:todayStr();
+ $("eRem").value=e?(e.reminder||""):"";
+ $("eNote").value=e?(e.note||""):"";
+ $("delBtn").hidden=!e;
+ $("modal-backdrop").hidden=false;
+}
+function closeForm(){$("modal-backdrop").hidden=true;editingId=null;}
+$("addBtn").addEventListener("click",function(){
+ if(currentPage==="todo"){$("todoTitle").focus();window.scrollTo(0,0);return;}
+ var preset={bills:"bill",income:"income",expenses:"expense"}[currentPage]||"bill";
+ openForm(null,preset);
+});
+$("cancelBtn").addEventListener("click",closeForm);
+$("modal-backdrop").addEventListener("click",function(ev){if(ev.target===$("modal-backdrop"))closeForm();});
+$("saveBtn").addEventListener("click",function(){
+ var title=$("eTitle").value.trim();
+ if(!title){alert("Please enter a title.");return;}
+ var amtRaw=$("eAmt").value.trim();
+ var amt=amtRaw===""?null:Number(amtRaw);
+ if(amtRaw!==""&&(isNaN(amt)||amt<0)){alert("Please enter a valid amount, or leave it blank if unknown.");return;}
+ var data={type:$("eType").value,title:title,amount:amt,category:$("eCat").value,
+  date:$("eDate").value||todayStr(),reminder:$("eRem").value||"",note:$("eNote").value.trim()};
+ if(editingId){var e=entries.find(function(x){return x.id===editingId;});Object.assign(e,data);}
+ else{data.id="e"+Date.now()+Math.floor(Math.random()*999);data.paid=false;entries.push(data);}
+ save();closeForm();render();toast("Saved ✓");
+});
+$("delBtn").addEventListener("click",function(){
+ if(!editingId)return;
+ var e=entries.find(function(x){return x.id===editingId;});
+ if(e&&confirm("Delete “"+e.title+"”?")){entries=entries.filter(function(x){return x.id!==editingId;});save();closeForm();render();}
+});
+window.__ftBack=function(){
+ if(!$("modal-backdrop").hidden){closeForm();return true;}
+ if(sidebarOpen()){closeSidebar();return true;}
+ if(currentPage!=="dashboard"){showPage("dashboard");return true;}
+ return false;
+};
+
+/* Live updates: detected bill suggestions from notifications (APK only).
+   Accept is the only path that changes a bill; Dismiss just removes it. */
+function bridge(){return window.AndroidBridge||null;}
+function detectedItems(){
+ var b=bridge();if(!b||!b.getDetectedJson)return[];
+ try{var arr=JSON.parse(b.getDetectedJson());return Array.isArray(arr)?arr:[];}catch(e){return[];}
+}
+function renderLive(){
+ var b=bridge(),dot=$("liveDot"),title=$("liveStatusTitle"),text=$("liveStatusText"),btn=$("liveEnableBtn");
+ if(!dot)return;
+ if(!b||!b.isNotificationAccessEnabled){
+  dot.classList.remove("on");title.textContent="Notification access works in the Android app";
+  text.textContent="Install/open the Financial Tracker APK, then enable notification access there.";
+  btn.hidden=true;
+ }else{
+  var on=false;try{on=!!b.isNotificationAccessEnabled();}catch(e){}
+  dot.classList.toggle("on",on);
+  title.textContent=on?"Notification access is ON ✓":"Notification access is OFF";
+  text.textContent=on?"Bill notices will appear below for your Accept / Dismiss.":"Turn it on so bill notices can be detected on this phone.";
+  btn.hidden=on;btn.textContent="Enable notification access";
+ }
+ var items=detectedItems();
+ if(!items.length){
+  $("detectedList").innerHTML='<div class="empty">No detected bill updates yet.<br>When a bill notice arrives, it will wait here for your Accept / Dismiss.</div>';
+  return;
+ }
+ $("detectedList").innerHTML=items.map(function(d){
+  var isPay=d.kind==="payment_success";
+  return '<div class="det-card"><div class="t">'+(isPay?"💸 Payment detected":"🧾 Bill detected")+' — '+esc(d.issuer)+'</div>'+
+   '<div class="m">'+(isPay?"Payment of ":"Amount due ")+'<b>'+inr(d.amount)+'</b>'+
+   (d.dueDate?" · Due "+fmtDate(d.dueDate):"")+'</div>'+
+   '<div class="m">'+(isPay?"Accept will mark the matching unpaid bill as paid.":"Accept will update the matching bill, or add it as a new bill if none matches.")+'</div>'+
+   ((d.rawTitle||d.rawText)?'<div class="raw">'+esc(((d.rawTitle||"")+" "+(d.rawText||"")).trim())+'</div>':"")+
+   '<div class="row" style="margin-top:12px">'+
+   '<button data-det="accept" data-id="'+esc(d.id)+'" style="flex:1">Accept</button>'+
+   '<button class="ghost" data-det="dismiss" data-id="'+esc(d.id)+'">Dismiss</button></div></div>';
+ }).join("");
+}
+window.__ftRenderLive=renderLive;
+$("liveEnableBtn").addEventListener("click",function(){
+ var b=bridge();
+ if(b&&b.openNotificationAccessSettings){try{b.openNotificationAccessSettings();return;}catch(e){}}
+ toast("Open Settings → Notification access → Financial Tracker");
+});
+function findMatchingBill(d){
+ var issuer=(d.issuer||"").toLowerCase();
+ var keys=["axis","bobcard","sbi","hdfc","icici","kotak","idfc","electricity","insurance","rent","loan","emi","broadband"];
+ var key=null;
+ for(var i=0;i<keys.length;i++){if(issuer.indexOf(keys[i])>=0){key=keys[i];break;}}
+ var candidates=entries.filter(function(e){return e.type==="bill";});
+ if(key){
+  var byKey=candidates.filter(function(e){return e.title.toLowerCase().indexOf(key)>=0;});
+  if(byKey.length)return byKey.find(function(e){return !e.paid;})||byKey[0];
+ }
+ if(d.kind==="payment_success"){
+  var byAmt=candidates.filter(function(e){return !e.paid&&e.amount!=null&&Math.abs(e.amount-d.amount)<0.01;});
+  if(byAmt.length===1)return byAmt[0];
+ }
+ var byTitle=candidates.filter(function(e){return e.title.toLowerCase()===issuer;});
+ return byTitle.length?byTitle[0]:null;
+}
+$("detectedList").addEventListener("click",function(ev){
+ var btn=ev.target.closest("button[data-det]");if(!btn)return;
+ var id=btn.getAttribute("data-id"),act=btn.getAttribute("data-det");
+ var d=detectedItems().find(function(x){return x.id===id;});
+ var b=bridge();
+ if(act==="dismiss"){
+  if(b&&b.dismissDetected)try{b.dismissDetected(id);}catch(e){}
+  renderLive();toast("Dismissed");return;
+ }
+ if(!d){renderLive();return;}
+ if(d.kind==="payment_success"){
+  var match=findMatchingBill(d);
+  if(match&&!match.paid){match.paid=true;toast("Marked paid ✓ "+match.title);}
+  else if(match){toast("That bill is already marked paid");}
+  else{
+   entries.push({id:"e"+Date.now(),type:"expense",title:d.issuer+" payment",amount:d.amount,category:"Credit Card",date:todayStr(),reminder:"",paid:false,note:"Detected from notification"});
+   toast("Added as expense ✓");
+  }
+ }else{
+  var bill=findMatchingBill(d);
+  if(bill){
+   bill.amount=d.amount;if(d.dueDate)bill.date=d.dueDate;bill.paid=false;
+   toast("Bill updated ✓ "+bill.title);
+  }else{
+   entries.push({id:"e"+Date.now(),type:"bill",title:d.issuer,amount:d.amount,category:"Credit Card",date:d.dueDate||todayStr(),reminder:"",paid:false,note:"Detected from notification"});
+   toast("Bill added ✓ "+d.issuer);
+  }
+ }
+ save();
+ if(b&&b.dismissDetected)try{b.dismissDetected(id);}catch(e){}
+ render();renderLive();
+});
+
+
+/* Themes: colour-morph via CSS variables + expanding wash; choice persists. */
+var THEMES=[
+ {id:"emerald",name:"Emerald",sw:"linear-gradient(135deg,#14532d,#22c55e)",wash:"#16a34a"},
+ {id:"ocean",name:"Ocean Blue",sw:"linear-gradient(135deg,#0c4a6e,#38bdf8)",wash:"#0284c7"},
+ {id:"purple",name:"Royal Purple",sw:"linear-gradient(135deg,#4c1d95,#c084fc)",wash:"#7c3aed"},
+ {id:"sunset",name:"Sunset Orange",sw:"linear-gradient(135deg,#9a3412,#f59e0b)",wash:"#ea580c"},
+ {id:"rose",name:"Rose Pink",sw:"linear-gradient(135deg,#9d174d,#f9a8d4)",wash:"#db2777"},
+ {id:"gold",name:"Gold",sw:"linear-gradient(135deg,#854d0e,#facc15)",wash:"#ca8a04"},
+ {id:"dark",name:"Dark Black",sw:"linear-gradient(135deg,#000000,#525252)",wash:"#262626"},
+ {id:"light",name:"Light White",sw:"linear-gradient(135deg,#ffffff,#cbd5e1)",wash:"#e2e8f0"},
+ {id:"rainbow",name:"Rainbow",sw:"linear-gradient(90deg,#ef4444,#f59e0b,#22c55e,#3b82f6,#a855f7)",wash:"#db2777"}
+];
+var THEME_KEY="financial-tracker-theme";
+function currentTheme(){return document.documentElement.getAttribute("data-theme")||"emerald";}
+function renderThemePicker(){
+ var cur=currentTheme();
+ $("themeGrid").innerHTML=THEMES.map(function(t){
+  return '<button class="theme-opt'+(t.id===cur?" on":"")+'" data-theme-opt="'+t.id+'" aria-pressed="'+(t.id===cur)+'">'+
+   '<span class="sw" style="background:'+t.sw+'"></span>'+t.name+'<span class="tick" aria-hidden="true">✓</span></button>';
+ }).join("");
+}
+function applyTheme(id,fromEl,announce){
+ var t=THEMES.find(function(x){return x.id===id;})||THEMES[0];
+ if(!reduced&&fromEl){
+  var r=fromEl.getBoundingClientRect(),x=r.x+r.width/2,y=r.y+r.height/2;
+  var wash=document.createElement("div");wash.id="themeWash";wash.style.background=t.wash;
+  wash.style.clipPath="circle(0px at "+x+"px "+y+"px)";
+  document.body.appendChild(wash);
+  requestAnimationFrame(function(){requestAnimationFrame(function(){
+   wash.style.transition="clip-path .65s cubic-bezier(.22,.9,.28,1),opacity .65s ease";
+   wash.style.clipPath="circle(150% at "+x+"px "+y+"px)";wash.style.opacity="0";
+  });});
+  setTimeout(function(){wash.remove();},750);
+ }
+ document.documentElement.setAttribute("data-theme",t.id);
+ try{localStorage.setItem(THEME_KEY,t.id);}catch(e){}
+ var bg=getComputedStyle(document.documentElement).getPropertyValue("--bg").trim();
+ var meta=$("metaTheme");if(meta&&bg)meta.setAttribute("content",bg);
+ renderThemePicker();
+ if(!reduced){
+  Array.prototype.forEach.call(document.querySelectorAll(".brand-logo,.side-logo"),function(img){
+   img.classList.remove("logo-pop");void img.offsetWidth;img.classList.add("logo-pop");
+  });
+ }
+ if(announce)toast("Theme: "+t.name+" 🎨");
+}
+$("themeGrid").addEventListener("click",function(ev){
+ var b=ev.target.closest("button[data-theme-opt]");if(!b)return;
+ applyTheme(b.getAttribute("data-theme-opt"),b,true);
+});
+renderThemePicker();
+
+renderConnectors();
+render();
+renderLive();
+</script></body></html>

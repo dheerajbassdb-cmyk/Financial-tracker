@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="com.financialtracker.app">
+    <!-- Fully offline: no INTERNET permission. Data stays on this device.
+         Queries only let the Connectors shortcuts check/open these apps. -->
+    <queries>
+        <package android:name="com.dreamplug.androidapp"/>
+        <package android:name="com.google.android.apps.nfc.payment"/>
+        <package android:name="com.phonepe.app"/>
+    </queries>
+    <application
+        android:label="@string/app_name"
+        android:icon="@mipmap/ic_launcher"
+        android:roundIcon="@mipmap/ic_launcher"
+        android:theme="@android:style/Theme.Material.NoActionBar"
+        android:hardwareAccelerated="true"
+        android:allowBackup="true">
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:configChanges="orientation|screenSize|keyboardHidden"
+            android:windowSoftInputMode="adjustResize">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity>
+        <!-- Notification access: only active after the user enables it in
+             Settings > Notification access. Parses bill notices on-device. -->
+        <service
+            android:name=".BillNotificationListenerService"
+            android:label="Financial Tracker bill detection"
+            android:permission="android.permission.BIND_NOTIFICATION_LISTENER_SERVICE"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.service.notification.NotificationListenerService"/>
+            </intent-filter>
+        </service>
+    </application>
+</manifest>
